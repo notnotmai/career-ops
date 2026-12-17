@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/components/i18n-provider";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { FontApplier } from "@/components/font-applier";
+import { CuteCelebrate } from "@/components/cute-celebrate";
 import { readFollowupsEnabled } from "@/lib/followups-server";
 import "./globals.css";
 
@@ -33,7 +34,7 @@ export const viewport: Viewport = {
 // Before paint: set the theme class AND tint the browser chrome (theme-color) to
 // match — so Safari's status bar / URL bar unify with the header instead of a
 // jarring light seam. Matches --bg (light #f7f6f3 / dark #0a0a0a).
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('career-ops:theme');var s=t==='light'||t==='dark'?t:null;var d=s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m);}m.setAttribute('content',d?'#0a0a0a':'#f7f6f3');}catch(e){document.documentElement.classList.add('dark');}})();`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('career-ops:theme');var s=t==='light'||t==='dark'?t:null;var d=s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m);}m.setAttribute('content',d?'#24101e':'#fff0f5');}catch(e){document.documentElement.classList.add('dark');}})();`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await connection();
@@ -45,10 +46,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       suppressHydrationWarning
       className={`${inter.variable} ${instrumentSerif.variable} ${instrumentSerifItalic.variable}`}
     >
+      <head>
+        {/* Cute theme fonts (rounded). Falls back to system rounded fonts offline. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" />
+      </head>
       <body className="font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <RouteProgressHost />
         <FontApplier />
+        <CuteCelebrate />
         <I18nProvider initialLocale={locale}>
           <ThemeProvider>
             <AppShell followupsEnabled={followupsEnabled}>{children}</AppShell>

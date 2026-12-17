@@ -360,3 +360,95 @@ html.dark .co-cost[data-tone="free"]{color:hsl(158 64% 60%);background:hsl(158 6
 html.dark .co-cost[data-tone="spend"]{color:hsl(35 8% 70%);background:hsl(35 6% 60% / .12);border-color:hsl(35 6% 60% / .24)}
 }
 .co-cost svg{width:.85em;height:.85em}
+
+/* ══ Cute theme (local customization) ═════════════════════════════════════
+   Pink palette, rounded type and corners, soft drop shadows and bouncy
+   micro-interactions. Delete this block (and CuteCelebrate in layout.tsx) to
+   go back to the stock look. A career-ops update replaces this file: a copy
+   lives in config/cute-theme.css to paste back in. */
+@theme {
+  --color-brand: #ff5c93;
+  --color-brand-200: #ff8fb4;
+  --color-brand-foreground: #3a1430;
+  --color-brand-soft: rgb(255 92 147 / 0.14);
+  --color-brand-secondary: #ffc94a;
+  --font-sans: "Nunito", ui-rounded, "SF Pro Rounded", var(--font-inter), system-ui, sans-serif;
+  --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --font-serif: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.1rem;
+  --radius-xl: 1.4rem;
+  --radius-2xl: 1.8rem;
+}
+:root {
+  --bg: #fff0f5;
+  --surface: #ffffff;
+  --surface-hover: #ffe4ee;
+  --border: #f7c2d6;
+  --fg: #3a1430;
+  --muted: #74445f;
+  --faint: #8a5a75;
+  --landing: #c2185b;
+  --brand-text: #c2185b;
+  --dot: 340 80% 75% / 0.35;
+  --pre-bg: #fff4f8;
+  --cute-shadow: 0 4px 0 #f6c3d6;
+}
+@media screen {
+  .dark {
+    --bg: #24101e;
+    --surface: #331629;
+    --surface-hover: #42203a;
+    --border: #5a2a4c;
+    --fg: #ffe8f1;
+    --muted: #e7b9cf;
+    --faint: #cf9db8;
+    --landing: #ffb3cd;
+    --brand-text: #ff8fb4;
+    --dot: 330 50% 40% / 0.35;
+    --pre-bg: #2c1226;
+    --cute-shadow: 0 4px 0 #14050f;
+  }
+}
+body {
+  background-image: radial-gradient(circle, hsl(var(--dot)) 1.6px, transparent 2px);
+  background-size: 28px 28px;
+}
+h1, h2, .font-display { letter-spacing: 0; }
+.font-serif-italic { font-family: var(--font-display); font-style: normal; }
+[class*="instrumentserif"] { font-family: var(--font-display) !important; font-weight: 600; letter-spacing: 0; }
+::selection { background: #ffc2d6; color: #3a1430; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+
+/* Cards and panels: soft pink drop shadow and a little lift on hover. */
+main :is(.rounded-lg, .rounded-xl, .rounded-2xl).border.bg-surface {
+  box-shadow: var(--cute-shadow);
+}
+main a:is(.rounded-lg, .rounded-xl, .rounded-2xl),
+main :is(.rounded-lg, .rounded-xl, .rounded-2xl).border.bg-surface:has(> a:only-child) {
+  transition: transform 180ms cubic-bezier(.3, 1.6, .5, 1), box-shadow 180ms ease;
+}
+main a:is(.rounded-lg, .rounded-xl, .rounded-2xl):hover {
+  transform: translateY(-2px) rotate(-0.4deg);
+}
+/* Buttons squish when pressed. */
+button:not(:disabled), [role="button"] {
+  transition: transform 140ms cubic-bezier(.3, 1.6, .5, 1), background-color 150ms ease, box-shadow 150ms ease;
+}
+button:not(:disabled):active, [role="button"]:active { transform: scale(0.95); }
+/* Pill-shaped primary buttons. */
+.bg-brand { border-radius: 999px; box-shadow: 0 3px 0 #c2185b; }
+.bg-brand:active { box-shadow: 0 1px 0 #c2185b; }
+/* Inputs: rounder and pink focus ring. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
+  border-radius: var(--radius-lg);
+}
+input[type="checkbox"], input[type="radio"], input[type="range"], progress { accent-color: var(--color-brand); }
+/* New content pops in gently. */
+@keyframes cute-pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+main > * { animation: cute-pop 360ms cubic-bezier(.3, 1.4, .5, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  main > *, main a, button, [role="button"] { animation: none !important; transition: none !important; transform: none !important; }
+}
+/* ══ end cute theme ═══════════════════════════════════════════════════════ */
