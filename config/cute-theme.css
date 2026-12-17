@@ -19,33 +19,33 @@
   --radius-2xl: 1.8rem;
 }
 :root {
-  --bg: #fff0f5;
+  --bg: #f8f4f6;
   --surface: #ffffff;
-  --surface-hover: #ffe4ee;
-  --border: #f7c2d6;
-  --fg: #3a1430;
-  --muted: #74445f;
-  --faint: #8a5a75;
+  --surface-hover: #f3ebef;
+  --border: #e6d8e0;
+  --fg: #22161e;
+  --muted: #5e4a56;
+  --faint: #76606d;
   --landing: #c2185b;
   --brand-text: #c2185b;
-  --dot: 340 80% 75% / 0.35;
-  --pre-bg: #fff4f8;
-  --cute-shadow: 0 4px 0 #f6c3d6;
+  --dot: 330 15% 70% / 0.3;
+  --pre-bg: #f6f0f3;
+  --cute-shadow: 0 4px 0 #e9dee4;
 }
 @media screen {
   .dark {
-    --bg: #24101e;
-    --surface: #331629;
-    --surface-hover: #42203a;
-    --border: #5a2a4c;
-    --fg: #ffe8f1;
-    --muted: #e7b9cf;
-    --faint: #cf9db8;
-    --landing: #ffb3cd;
+    --bg: #110a0f;
+    --surface: #1c1118;
+    --surface-hover: #271822;
+    --border: #3a2233;
+    --fg: #f6e9f0;
+    --muted: #c4a3b6;
+    --faint: #a78798;
+    --landing: #ff8fb4;
     --brand-text: #ff8fb4;
-    --dot: 330 50% 40% / 0.35;
-    --pre-bg: #2c1226;
-    --cute-shadow: 0 4px 0 #14050f;
+    --dot: 330 35% 28% / 0.3;
+    --pre-bg: #160c13;
+    --cute-shadow: 0 4px 0 #050205;
   }
 }
 body {
