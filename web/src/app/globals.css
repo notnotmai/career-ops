@@ -361,94 +361,38 @@ html.dark .co-cost[data-tone="spend"]{color:hsl(35 8% 70%);background:hsl(35 6% 
 }
 .co-cost svg{width:.85em;height:.85em}
 
-/* ══ Cute theme (local customization) ═════════════════════════════════════
-   Pink palette, rounded type and corners, soft drop shadows and bouncy
-   micro-interactions. Delete this block (and CuteCelebrate in layout.tsx) to
-   go back to the stock look. A career-ops update replaces this file: a copy
-   lives in config/cute-theme.css to paste back in. */
+/* ══ Cream & pink theme (local customization) ═════════════════════════════
+   Stock career-ops layout and type (Instrument Serif headlines, Inter body)
+   on a warm cream background, with rose-pink accents in place of orange.
+   Delete this block to go back to the stock look. A career-ops update
+   replaces this file: a copy lives in config/cute-theme.css to paste back in. */
 @theme {
-  --color-brand: #ff5c93;
-  --color-brand-200: #ff8fb4;
-  --color-brand-foreground: #3a1430;
-  --color-brand-soft: rgb(255 92 147 / 0.14);
-  --color-brand-secondary: #ffc94a;
-  --font-sans: "Nunito", ui-rounded, "SF Pro Rounded", var(--font-inter), system-ui, sans-serif;
-  --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
-  --font-serif: "Fredoka", ui-rounded, system-ui, sans-serif;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.8rem;
-  --radius-lg: 1.1rem;
-  --radius-xl: 1.4rem;
-  --radius-2xl: 1.8rem;
+  --color-brand: #e0508a;
+  --color-brand-200: #f08bb2;
+  --color-brand-foreground: #3a1428;
+  --color-brand-soft: rgb(224 80 138 / 0.12);
+  --color-brand-secondary: #f28fae;
 }
 :root {
-  --bg: #f8f4f6;
-  --surface: #ffffff;
-  --surface-hover: #f3ebef;
-  --border: #e6d8e0;
-  --fg: #22161e;
-  --muted: #5e4a56;
-  --faint: #76606d;
-  --landing: #c2185b;
-  --brand-text: #c2185b;
-  --dot: 330 15% 70% / 0.3;
-  --pre-bg: #f6f0f3;
-  --cute-shadow: 0 4px 0 #e9dee4;
+  --bg: #faf6f2;
+  --surface: #fffdfb;
+  --surface-hover: #f4ede8;
+  --border: #eadfd8;
+  --fg: #22191c;
+  --muted: #5d4c52;
+  --faint: #73636a;
+  --landing: #7a2f52;
+  --brand-text: #b3306a;
+  --dot: 340 12% 45% / 0.08;
+  --pre-bg: #f5eee9;
 }
 @media screen {
   .dark {
-    --bg: #110a0f;
-    --surface: #1c1118;
-    --surface-hover: #271822;
-    --border: #3a2233;
-    --fg: #f6e9f0;
-    --muted: #c4a3b6;
-    --faint: #a78798;
-    --landing: #ff8fb4;
-    --brand-text: #ff8fb4;
-    --dot: 330 35% 28% / 0.3;
-    --pre-bg: #160c13;
-    --cute-shadow: 0 4px 0 #050205;
+    --landing: #f3d9e4;
+    --brand-text: #f08bb2;
   }
 }
-body {
-  background-image: radial-gradient(circle, hsl(var(--dot)) 1.6px, transparent 2px);
-  background-size: 28px 28px;
-}
-h1, h2, .font-display { letter-spacing: 0; }
-.font-serif-italic { font-family: var(--font-display); font-style: normal; }
-[class*="instrumentserif"] { font-family: var(--font-display) !important; font-weight: 600; letter-spacing: 0; }
-::selection { background: #ffc2d6; color: #3a1430; }
-:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
-
-/* Cards and panels: soft pink drop shadow and a little lift on hover. */
-main :is(.rounded-lg, .rounded-xl, .rounded-2xl).border.bg-surface {
-  box-shadow: var(--cute-shadow);
-}
-main a:is(.rounded-lg, .rounded-xl, .rounded-2xl),
-main :is(.rounded-lg, .rounded-xl, .rounded-2xl).border.bg-surface:has(> a:only-child) {
-  transition: transform 180ms cubic-bezier(.3, 1.6, .5, 1), box-shadow 180ms ease;
-}
-main a:is(.rounded-lg, .rounded-xl, .rounded-2xl):hover {
-  transform: translateY(-2px) rotate(-0.4deg);
-}
-/* Buttons squish when pressed. */
-button:not(:disabled), [role="button"] {
-  transition: transform 140ms cubic-bezier(.3, 1.6, .5, 1), background-color 150ms ease, box-shadow 150ms ease;
-}
-button:not(:disabled):active, [role="button"]:active { transform: scale(0.95); }
-/* Pill-shaped primary buttons. */
-.bg-brand { border-radius: 999px; box-shadow: 0 3px 0 #c2185b; }
-.bg-brand:active { box-shadow: 0 1px 0 #c2185b; }
-/* Inputs: rounder and pink focus ring. */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
-  border-radius: var(--radius-lg);
-}
+::selection { background: #f9cfdf; color: #3a1428; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 input[type="checkbox"], input[type="radio"], input[type="range"], progress { accent-color: var(--color-brand); }
-/* New content pops in gently. */
-@keyframes cute-pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
-main > * { animation: cute-pop 360ms cubic-bezier(.3, 1.4, .5, 1) both; }
-@media (prefers-reduced-motion: reduce) {
-  main > *, main a, button, [role="button"] { animation: none !important; transition: none !important; transform: none !important; }
-}
-/* ══ end cute theme ═══════════════════════════════════════════════════════ */
+/* ══ end cream & pink theme ══════════════════════════════════════════════ */

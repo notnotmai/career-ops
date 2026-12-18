@@ -48,13 +48,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       // A stored choice wins over later OS changes. With no stored choice, keep
       // the bootstrap behavior live when the system preference changes.
       if (savedTheme()) return;
-      const next = "dark";
+      const next = "light";
       setThemeState(next);
       applyTheme(next);
     };
     const onStorage = (event: StorageEvent) => {
       if (event.key !== THEME_STORAGE_KEY) return;
-      const next = storedTheme(event.newValue, "dark");
+      const next = storedTheme(event.newValue, "light");
       setThemeState(next);
       applyTheme(next);
     };

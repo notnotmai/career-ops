@@ -5,8 +5,8 @@
 export const THEME_STORAGE_KEY = "career-ops:theme";
 
 export const THEME_COLORS = Object.freeze({
-  light: "#f8f4f6",
-  dark: "#110a0f",
+  light: "#faf6f2",
+  dark: "#0a0a0a",
 });
 
 /** @param {unknown} value */
